@@ -1,0 +1,42 @@
+const pool =
+require('../config/database');
+
+const MessageModel = {
+
+    async create(
+        userId,
+        text
+    ) {
+
+        const query = `
+            INSERT INTO messages
+                (
+                    user_id,
+                    text
+                )
+            VALUES
+                ($1, $2)
+            RETURNING
+                id,
+                user_id,
+                text,
+                created_at
+        `;
+
+        const values = [
+            userId,
+            text
+        ];
+
+        const result =
+            await pool.query(
+                query,
+                values
+            );
+
+        return result.rows[0];
+    }
+
+};
+
+module.exports = MessageModel;
